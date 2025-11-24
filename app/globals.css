@@ -1,96 +1,79 @@
-@import "tailwindcss";
-
-@theme {
-  --color-gold-primary: #D4AF37;
-  --color-gold-secondary: #C5A028;
-  --color-gold-glow: rgba(212, 175, 55, 0.3);
-
-  --font-outfit: var(--font-outfit);
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #050505;
   --foreground: #ededed;
+  --font-outfit: 'Outfit', sans-serif;
 }
 
 body {
-  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-outfit), sans-serif;
+  background-color: var(--background);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  font-family: var(--font-outfit), sans-serif;
   overflow-x: hidden;
 }
 
-/* Utilities */
-@utility text-gold {
-  color: var(--color-gold-primary);
-}
-
-@utility bg-gold {
-  background-color: var(--color-gold-primary);
-}
-
-@utility border-gold {
-  border-color: var(--color-gold-primary);
-}
-
-@utility shadow-gold {
-  box-shadow: 0 0 20px var(--color-gold-glow);
-}
-
-@utility glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-}
-
-@utility glass-input {
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.4s ease;
-}
-
-@utility glass-input:focus {
-  border-bottom-color: var(--color-gold-primary);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-@utility btn-glow {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-@utility btn-glow::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: 0.5s;
-}
-
-@utility btn-glow:hover::after {
-  left: 100%;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+@layer utilities {
+  .text-gold {
+    @apply text-gold-primary;
   }
 
-  50% {
-    transform: translateY(-15px);
+  .bg-gold {
+    @apply bg-gold-primary;
   }
 
-  100% {
-    transform: translateY(0px);
+  .border-gold {
+    @apply border-gold-primary;
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 20px var(--gold-glow);
+    /* Custom property needs to be defined or hardcoded if not in theme */
+  }
+
+  /* Re-defining custom vars for shadow since v3 theme config handles colors but shadow might need manual handling if not using theme() */
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+  }
+
+  .glass-input:focus {
+    border-bottom-color: #D4AF37;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+  }
+
+  .btn-glow:hover::after {
+    left: 100%;
   }
 }
 
-@utility animate-float {
-  animation: float 8s ease-in-out infinite;
-}
+/* Animation classes are handled by tailwind.config.js extend, but we can keep keyframes here if needed, or rely on config */
