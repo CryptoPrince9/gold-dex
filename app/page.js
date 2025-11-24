@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { ethers } from 'ethers';
-import { Wallet, ArrowRightLeft, TrendingUp, DollarSign, RefreshCw, Lock, ChevronRight, ShieldCheck, Globe } from 'lucide-react';
+import { Wallet, ArrowRightLeft, TrendingUp, DollarSign, RefreshCw, Lock, ChevronRight, ShieldCheck, Globe, Zap } from 'lucide-react';
 
 // --- CONFIGURATION ---
 const DEX_ADDRESS = "0x5cdCA114Bd61C1dD724Bc22a4071084ea545532e";
-const XKX_ADDRESS = "0xC57f3BC5B14CC735eC8727b990f6751d2ad37165";
+const XKX_ADDRESS = "0xC57fBC5B14CC735eC8727b990f6751d2ad37165";
 const USDT_ADDRESS = "0xc2132D05D31c914a87C6611C10748AEb04B58e8F";
 const RPC_URL = "https://polygon-rpc.com";
 
@@ -148,185 +148,193 @@ export default function GoldDashboard() {
   const netTotal = (parseFloat(estimatedTotal) - parseFloat(fee)).toFixed(2);
 
   return (
-    <div className="min-h-screen bg-[#0B0E11] text-gray-100 font-sans selection:bg-[#FFD700] selection:text-black overflow-x-hidden">
+    <div className="min-h-screen selection:bg-[#D4AF37] selection:text-black">
 
       {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#FFD700] opacity-[0.03] blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#FFD700] opacity-[0.02] blur-[120px] rounded-full"></div>
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#D4AF37] opacity-[0.04] blur-[150px] rounded-full"></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#C5A028] opacity-[0.03] blur-[150px] rounded-full"></div>
       </div>
 
       {/* Navbar */}
-      <nav className="fixed w-full top-0 z-50 glass-panel border-b-0">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#FFD700] to-[#B8860B] rounded-xl flex items-center justify-center shadow-gold transform rotate-3 hover:rotate-0 transition-all duration-300">
-              <span className="font-bold text-black text-xl">G</span>
+      <nav className="fixed w-full top-0 z-50 glass-panel border-b-0 border-white/5">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#D4AF37] to-[#8A6E2F] rounded-full flex items-center justify-center shadow-gold">
+              <span className="font-bold text-black text-xl font-serif">G</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">Gold<span className="text-[#FFD700]">Dex</span></h1>
+            <h1 className="text-2xl font-light tracking-wide text-white">GOLD<span className="font-bold text-[#D4AF37]">DEX</span></h1>
           </div>
 
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-3 text-sm glass-panel px-4 py-2 rounded-full border border-white/5">
-              <span className="text-gray-400 flex items-center gap-2"><Globe size={14} /> Live Gold Price:</span>
-              <span className="text-[#FFD700] font-mono font-bold text-lg">${parseFloat(goldPrice).toFixed(2)} <span className="text-xs text-gray-500">/g</span></span>
+          <div className="flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-4 text-sm">
+              <span className="text-gray-500 uppercase tracking-widest text-xs font-medium">Live Price</span>
+              <div className="flex items-center gap-2 text-[#D4AF37]">
+                <Globe size={14} />
+                <span className="font-mono text-lg">${parseFloat(goldPrice).toFixed(2)}</span>
+                <span className="text-xs text-gray-600">/g</span>
+              </div>
             </div>
 
             {!account ? (
               <button
                 onClick={connectWallet}
-                className="bg-gradient-to-r from-[#FFD700] to-[#B8860B] hover:from-[#FFC000] hover:to-[#DAA520] text-black font-bold py-2.5 px-6 rounded-xl transition-all shadow-lg shadow-[#FFD700]/20 hover:shadow-[#FFD700]/40 flex items-center gap-2 transform hover:-translate-y-0.5"
+                className="btn-glow bg-[#D4AF37] text-black font-medium py-2.5 px-8 rounded-full transition-all shadow-lg shadow-[#D4AF37]/20 hover:shadow-[#D4AF37]/40 flex items-center gap-2 text-sm tracking-wide"
               >
-                <Wallet size={18} /> Connect Wallet
+                <Wallet size={16} /> CONNECT WALLET
               </button>
             ) : (
-              <div className="glass-panel border border-[#FFD700]/20 text-sm py-2 px-4 rounded-xl flex items-center gap-3 shadow-gold">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></div>
-                <span className="font-mono text-[#FFD700]">{account.slice(0, 6)}...{account.slice(-4)}</span>
+              <div className="glass-panel border border-[#D4AF37]/30 text-xs py-2 px-4 rounded-full flex items-center gap-3 shadow-gold">
+                <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></div>
+                <span className="font-mono text-[#D4AF37] tracking-wider">{account.slice(0, 6)}...{account.slice(-4)}</span>
               </div>
             )}
           </div>
         </div>
       </nav>
 
-      <main className="pt-32 pb-20 px-6 max-w-7xl mx-auto relative z-10">
+      <main className="pt-40 pb-20 px-6 max-w-7xl mx-auto relative z-10">
 
         {/* Hero Section */}
-        <div className="text-center mb-16 animate-float">
-          <h2 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white via-gray-200 to-gray-600">
-            Trade Gold on the <br /> <span className="text-[#FFD700]">Blockchain</span>
+        <div className="text-center mb-20 animate-float">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-[#D4AF37]/20 mb-6">
+            <Zap size={12} className="text-[#D4AF37]" />
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">Powered by Polygon</span>
+          </div>
+          <h2 className="text-6xl md:text-8xl font-extralight mb-8 text-white tracking-tight">
+            Digital <span className="font-serif italic text-[#D4AF37]">Gold</span> Standard
           </h2>
-          <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Secure, instant, and pegged to real-world gold prices. Experience the future of asset trading with Gold-Dex.
+          <p className="text-gray-400 text-lg font-light max-w-2xl mx-auto leading-relaxed tracking-wide">
+            The most secure way to trade gold on-chain. Pegged 1:1 with real-world assets.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
           {/* LEFT COLUMN: Portfolio & Stats */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-8">
 
             {/* Portfolio Card */}
-            <div className="glass-panel rounded-3xl p-8 relative overflow-hidden group hover:border-[#FFD700]/30 transition-all duration-500">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFD700]/5 blur-[80px] rounded-full pointer-events-none group-hover:bg-[#FFD700]/10 transition-all duration-500"></div>
+            <div className="glass-panel rounded-[2rem] p-10 relative overflow-hidden group hover:border-[#D4AF37]/20 transition-all duration-700">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/5 blur-[100px] rounded-full pointer-events-none group-hover:bg-[#D4AF37]/10 transition-all duration-700"></div>
 
-              <div className="flex justify-between items-start mb-8">
+              <div className="flex justify-between items-start mb-12">
                 <div>
-                  <h3 className="text-gray-400 text-sm font-medium uppercase tracking-widest mb-1 flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[#FFD700]" /> Your Portfolio
+                  <h3 className="text-[#D4AF37] text-xs font-medium uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
+                    Portfolio Overview
                   </h3>
-                  <p className="text-2xl font-bold text-white">Asset Overview</p>
+                  <p className="text-3xl font-light text-white">Your Assets</p>
                 </div>
-                <div className="p-3 glass-panel rounded-xl">
-                  <Lock size={20} className="text-[#FFD700]" />
+                <div className="p-4 glass-panel rounded-full border border-white/5">
+                  <ShieldCheck size={24} className="text-[#D4AF37]" />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-black/40 p-6 rounded-2xl border border-white/5 hover:border-[#FFD700]/20 transition-all duration-300">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-500">
-                      <DollarSign size={20} />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-white/[0.02] p-8 rounded-3xl border border-white/5 hover:border-[#D4AF37]/20 transition-all duration-500 group/card">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 rounded-full bg-green-500/5 flex items-center justify-center text-green-500 group-hover/card:bg-green-500/10 transition-colors">
+                      <DollarSign size={22} />
                     </div>
-                    <span className="text-gray-400 text-sm font-medium">USDT Balance</span>
+                    <span className="text-gray-400 text-xs uppercase tracking-wider">USDT Balance</span>
                   </div>
-                  <div className="text-3xl font-mono font-bold text-white tracking-tight">${parseFloat(balanceUSDT).toFixed(2)}</div>
+                  <div className="text-4xl font-light text-white tracking-tight">${parseFloat(balanceUSDT).toFixed(2)}</div>
                 </div>
 
-                <div className="bg-black/40 p-6 rounded-2xl border border-white/5 hover:border-[#FFD700]/20 transition-all duration-300">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-full bg-[#FFD700]/10 flex items-center justify-center text-[#FFD700]">
-                      <TrendingUp size={20} />
+                <div className="bg-white/[0.02] p-8 rounded-3xl border border-white/5 hover:border-[#D4AF37]/20 transition-all duration-500 group/card">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 rounded-full bg-[#D4AF37]/5 flex items-center justify-center text-[#D4AF37] group-hover/card:bg-[#D4AF37]/10 transition-colors">
+                      <Lock size={22} />
                     </div>
-                    <span className="text-gray-400 text-sm font-medium">Gold XKX Holdings</span>
+                    <span className="text-gray-400 text-xs uppercase tracking-wider">Gold Holdings</span>
                   </div>
-                  <div className="text-3xl font-mono font-bold text-[#FFD700] tracking-tight">{parseFloat(balanceXKX).toFixed(4)} <span className="text-lg text-gray-500">g</span></div>
+                  <div className="text-4xl font-light text-[#D4AF37] tracking-tight">{parseFloat(balanceXKX).toFixed(4)} <span className="text-lg text-gray-600 font-normal">g</span></div>
                 </div>
               </div>
             </div>
 
             {/* Market Info */}
-            <div className="grid grid-cols-3 gap-4">
-              <div className="glass-panel p-6 rounded-2xl text-center hover:bg-white/5 transition-all">
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">24h Volume</p>
-                <p className="text-xl font-bold text-white">$1.2M+</p>
+            <div className="grid grid-cols-3 gap-6">
+              <div className="glass-panel p-8 rounded-3xl text-center hover:bg-white/[0.04] transition-all duration-500">
+                <p className="text-gray-600 text-[10px] uppercase tracking-[0.2em] mb-3">Volume (24h)</p>
+                <p className="text-2xl font-light text-white">$1.2M+</p>
               </div>
-              <div className="glass-panel p-6 rounded-2xl text-center hover:bg-white/5 transition-all">
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Total Supply</p>
-                <p className="text-xl font-bold text-white">500kg</p>
+              <div className="glass-panel p-8 rounded-3xl text-center hover:bg-white/[0.04] transition-all duration-500">
+                <p className="text-gray-600 text-[10px] uppercase tracking-[0.2em] mb-3">Total Supply</p>
+                <p className="text-2xl font-light text-white">500kg</p>
               </div>
-              <div className="glass-panel p-6 rounded-2xl text-center hover:bg-white/5 transition-all">
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Holders</p>
-                <p className="text-xl font-bold text-white">12.5k</p>
+              <div className="glass-panel p-8 rounded-3xl text-center hover:bg-white/[0.04] transition-all duration-500">
+                <p className="text-gray-600 text-[10px] uppercase tracking-[0.2em] mb-3">Holders</p>
+                <p className="text-2xl font-light text-white">12.5k</p>
               </div>
             </div>
           </div>
 
           {/* RIGHT COLUMN: Trading Interface */}
           <div className="lg:col-span-5">
-            <div className="glass-panel rounded-3xl p-1 sticky top-32 shadow-2xl shadow-black/50 backdrop-blur-xl">
-              <div className="bg-[#0B0E11]/80 rounded-[20px] p-6 border border-white/5">
+            <div className="glass-panel rounded-[2.5rem] p-2 sticky top-32 shadow-2xl shadow-black/50 backdrop-blur-2xl border border-white/10">
+              <div className="bg-[#050505]/60 rounded-[2rem] p-8 border border-white/5">
 
                 {/* Tabs */}
-                <div className="grid grid-cols-2 gap-2 p-1 bg-black/40 rounded-xl mb-8">
+                <div className="grid grid-cols-2 gap-2 p-1.5 bg-black/40 rounded-2xl mb-10 border border-white/5">
                   <button
                     onClick={() => setMode("BUY")}
-                    className={`py-3 rounded-lg font-bold text-sm transition-all duration-300 ${mode === "BUY" ? "bg-green-600 text-white shadow-lg shadow-green-900/50" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+                    className={`py-4 rounded-xl font-medium text-xs tracking-[0.1em] transition-all duration-500 ${mode === "BUY" ? "bg-[#1a1a1a] text-[#D4AF37] shadow-lg border border-[#D4AF37]/20" : "text-gray-600 hover:text-gray-400"}`}
                   >
-                    BUY GOLD
+                    BUY
                   </button>
                   <button
                     onClick={() => setMode("SELL")}
-                    className={`py-3 rounded-lg font-bold text-sm transition-all duration-300 ${mode === "SELL" ? "bg-red-600 text-white shadow-lg shadow-red-900/50" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+                    className={`py-4 rounded-xl font-medium text-xs tracking-[0.1em] transition-all duration-500 ${mode === "SELL" ? "bg-[#1a1a1a] text-red-400 shadow-lg border border-red-500/20" : "text-gray-600 hover:text-gray-400"}`}
                   >
-                    SELL GOLD
+                    SELL
                   </button>
                 </div>
 
                 {/* Input Area */}
-                <div className="space-y-6">
+                <div className="space-y-8">
                   <div className="relative group">
-                    <label className="text-xs text-gray-400 ml-1 mb-2 block uppercase tracking-wider font-medium">Amount (Grams)</label>
+                    <label className="text-[10px] text-gray-500 ml-1 mb-3 block uppercase tracking-[0.2em]">Amount (Grams)</label>
                     <div className="relative">
                       <input
                         type="number"
                         placeholder="0.00"
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
-                        className="w-full glass-input rounded-xl py-5 pl-5 pr-20 text-2xl font-mono text-white placeholder-gray-600 outline-none"
+                        className="w-full glass-input py-4 pl-0 pr-16 text-4xl font-light text-white placeholder-gray-800 outline-none bg-transparent"
                       />
-                      <span className="absolute right-5 top-1/2 -translate-y-1/2 text-[#FFD700] font-bold text-lg">XKX</span>
+                      <span className="absolute right-0 top-1/2 -translate-y-1/2 text-[#D4AF37] font-medium text-sm tracking-widest">XKX</span>
                     </div>
                   </div>
 
-                  <div className="flex justify-center -my-2 relative z-10">
-                    <div className="bg-[#1A1D21] p-2 rounded-full border border-gray-700 shadow-xl">
-                      <ArrowRightLeft size={16} className="text-gray-400 rotate-90" />
+                  <div className="flex justify-center -my-4 relative z-10">
+                    <div className="bg-[#050505] p-3 rounded-full border border-[#D4AF37]/20 shadow-xl">
+                      <ArrowRightLeft size={14} className="text-[#D4AF37]" />
                     </div>
                   </div>
 
                   <div className="relative">
-                    <label className="text-xs text-gray-400 ml-1 mb-2 block uppercase tracking-wider font-medium">Estimated Value</label>
-                    <div className="w-full bg-black/20 border border-white/5 rounded-xl py-5 px-5 text-2xl font-mono text-gray-300 flex justify-between items-center">
+                    <label className="text-[10px] text-gray-500 ml-1 mb-3 block uppercase tracking-[0.2em]">Estimated Cost</label>
+                    <div className="w-full py-4 text-4xl font-light text-gray-400 flex justify-between items-center border-b border-white/5">
                       <span>${estimatedTotal}</span>
-                      <span className="text-sm text-gray-600 font-sans">USDT</span>
+                      <span className="text-xs text-gray-700 tracking-widest">USDT</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Details */}
-                <div className="mt-8 space-y-3 border-t border-white/5 pt-6">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Exchange Rate</span>
-                    <span className="text-gray-300 font-mono">1 XKX = ${parseFloat(goldPrice).toFixed(2)}</span>
+                <div className="mt-10 space-y-4 pt-6">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600 tracking-wide">Rate</span>
+                    <span className="text-gray-400 font-mono">1 XKX = ${parseFloat(goldPrice).toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Network Fee</span>
-                    <span className="text-[#FFD700] font-mono">~${fee}</span>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600 tracking-wide">Network Fee</span>
+                    <span className="text-[#D4AF37] font-mono">~${fee}</span>
                   </div>
-                  <div className="flex justify-between text-base font-bold pt-2">
-                    <span className="text-gray-300">You Receive</span>
-                    <span className={`font-mono ${mode === "BUY" ? "text-green-400" : "text-green-400"}`}>
+                  <div className="flex justify-between text-sm font-medium pt-4 border-t border-white/5">
+                    <span className="text-white tracking-wide">You Receive</span>
+                    <span className={`font-mono ${mode === "BUY" ? "text-[#D4AF37]" : "text-green-400"}`}>
                       {mode === "BUY" ? `${amount || 0} XKX` : `$${netTotal} USDT`}
                     </span>
                   </div>
@@ -337,31 +345,31 @@ export default function GoldDashboard() {
                   <button
                     onClick={handleTrade}
                     disabled={isLoading || !amount}
-                    className={`w-full mt-8 py-4 rounded-xl font-bold text-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1
+                    className={`w-full mt-10 py-5 rounded-2xl font-medium text-sm tracking-[0.2em] shadow-lg transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1 btn-glow
                       ${mode === "BUY"
-                        ? "bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white shadow-green-900/30"
-                        : "bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-red-900/30"
+                        ? "bg-[#D4AF37] text-black shadow-[#D4AF37]/20"
+                        : "bg-red-900/80 text-white shadow-red-900/20 border border-red-500/20"
                       }`}
                   >
                     {isLoading ? (
-                      <span className="flex items-center justify-center gap-2">
-                        <RefreshCw className="animate-spin" size={20} /> Processing...
+                      <span className="flex items-center justify-center gap-3">
+                        <RefreshCw className="animate-spin" size={16} /> PROCESSING
                       </span>
                     ) : (
-                      <span className="flex items-center justify-center gap-2">
-                        {mode} NOW <ChevronRight size={20} />
+                      <span className="flex items-center justify-center gap-3">
+                        CONFIRM TRADE <ChevronRight size={16} />
                       </span>
                     )}
                   </button>
                 ) : (
-                  <button onClick={connectWallet} className="w-full mt-8 py-4 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl font-bold transition-all border border-white/5 hover:border-white/10">
-                    Connect Wallet to Trade
+                  <button onClick={connectWallet} className="w-full mt-10 py-5 bg-white/5 hover:bg-white/10 text-gray-400 rounded-2xl font-medium text-sm tracking-[0.2em] transition-all border border-white/5 hover:border-white/10">
+                    CONNECT WALLET
                   </button>
                 )}
 
                 {/* Status Message */}
                 {status && (
-                  <div className="mt-4 text-center text-sm text-[#FFD700] animate-pulse font-medium bg-[#FFD700]/5 py-2 rounded-lg border border-[#FFD700]/10">
+                  <div className="mt-6 text-center text-xs text-[#D4AF37] animate-pulse font-medium tracking-wide">
                     {status}
                   </div>
                 )}
