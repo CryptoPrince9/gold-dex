@@ -86,7 +86,8 @@ export default function GoldDashboard() {
         console.error("Connection failed", error);
       }
     } else {
-      alert("Please install MetaMask");
+      setStatus("Please install MetaMask to trade.");
+      setTimeout(() => setStatus(""), 5000);
     }
   };
 
