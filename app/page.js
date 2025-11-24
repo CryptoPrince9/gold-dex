@@ -45,9 +45,9 @@ export default function GoldDashboard() {
 
   const fetchGlobalData = async () => {
     try {
-      // Fetch Live Gold Price (Free API)
+      // Fetch Live Gold Price (Proxied via API Route)
       try {
-        const response = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+        const response = await fetch('/api/gold-price');
         const data = await response.json();
         if (data.items && data.items.length > 0) {
           const pricePerOunce = data.items[0].xauPrice;
